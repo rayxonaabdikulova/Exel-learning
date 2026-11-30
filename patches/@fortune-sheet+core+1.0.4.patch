@@ -1,0 +1,106 @@
+diff --git a/node_modules/@fortune-sheet/core/dist/index.esm.js b/node_modules/@fortune-sheet/core/dist/index.esm.js
+index 5c9820b..f6672a2 100644
+--- a/node_modules/@fortune-sheet/core/dist/index.esm.js
++++ b/node_modules/@fortune-sheet/core/dist/index.esm.js
+@@ -57130,16 +57130,30 @@ function createRangeHightlight(ctx, inputInnerHtmlStr) {
+ function setCaretPosition(ctx, textDom, children, pos) {
+   try {
+     var el = textDom;
++    if (!el || !el.childNodes || children < 0 || children >= el.childNodes.length) {
++      return;
++    }
++    var node = el.childNodes[children];
++    var safePos = pos;
++    if (node.nodeType === 3) {
++      var textLen = (node.textContent || "").length;
++      safePos = Math.max(0, Math.min(pos, textLen));
++    } else if (node.childNodes && node.childNodes.length > 0) {
++      safePos = Math.max(0, Math.min(pos, node.childNodes.length));
++    }
+     var range = document.createRange();
+     var sel = window.getSelection();
+-    range.setStart(el.childNodes[children], pos);
++    range.setStart(node, safePos);
+     range.collapse(true);
+     sel === null || sel === void 0 ? void 0 : sel.removeAllRanges();
+     sel === null || sel === void 0 ? void 0 : sel.addRange(range);
+     el.focus();
+   } catch (err) {
+-    console.error(err);
+-    moveToEnd(ctx.formulaCache.rangeResizeTo[0]);
++    try {
++      if (ctx.formulaCache && ctx.formulaCache.rangeResizeTo && ctx.formulaCache.rangeResizeTo[0]) {
++        moveToEnd(ctx.formulaCache.rangeResizeTo[0]);
++      }
++    } catch (_fallbackErr) {}
+   }
+ }
+ function functionRange(ctx, obj, v, vp) {
+@@ -57151,7 +57165,13 @@ function functionRange(ctx, obj, v, vp) {
+       currSelection.selectAllChildren(obj);
+       currSelection.collapseToEnd();
+     } else {
+-      setCaretPosition(ctx, obj.querySelectorAll("span")[fri[0]], 0, fri[1]);
++      var spans = obj.querySelectorAll("span");
++      if (fri[0] >= 0 && fri[0] < spans.length) {
++        setCaretPosition(ctx, spans[fri[0]], 0, fri[1]);
++      } else {
++        currSelection.selectAllChildren(obj);
++        currSelection.collapseToEnd();
++      }
+     }
+   } else if (document.selection) {
+     ctx.formulaCache.functionRangeIndex.moveToElementText(obj);
+diff --git a/node_modules/@fortune-sheet/core/dist/index.js b/node_modules/@fortune-sheet/core/dist/index.js
+index 04113a1..c1075b0 100644
+--- a/node_modules/@fortune-sheet/core/dist/index.js
++++ b/node_modules/@fortune-sheet/core/dist/index.js
+@@ -57140,16 +57140,30 @@ function createRangeHightlight(ctx, inputInnerHtmlStr) {
+ function setCaretPosition(ctx, textDom, children, pos) {
+   try {
+     var el = textDom;
++    if (!el || !el.childNodes || children < 0 || children >= el.childNodes.length) {
++      return;
++    }
++    var node = el.childNodes[children];
++    var safePos = pos;
++    if (node.nodeType === 3) {
++      var textLen = (node.textContent || "").length;
++      safePos = Math.max(0, Math.min(pos, textLen));
++    } else if (node.childNodes && node.childNodes.length > 0) {
++      safePos = Math.max(0, Math.min(pos, node.childNodes.length));
++    }
+     var range = document.createRange();
+     var sel = window.getSelection();
+-    range.setStart(el.childNodes[children], pos);
++    range.setStart(node, safePos);
+     range.collapse(true);
+     sel === null || sel === void 0 ? void 0 : sel.removeAllRanges();
+     sel === null || sel === void 0 ? void 0 : sel.addRange(range);
+     el.focus();
+   } catch (err) {
+-    console.error(err);
+-    moveToEnd(ctx.formulaCache.rangeResizeTo[0]);
++    try {
++      if (ctx.formulaCache && ctx.formulaCache.rangeResizeTo && ctx.formulaCache.rangeResizeTo[0]) {
++        moveToEnd(ctx.formulaCache.rangeResizeTo[0]);
++      }
++    } catch (_fallbackErr) {}
+   }
+ }
+ function functionRange(ctx, obj, v, vp) {
+@@ -57161,7 +57175,13 @@ function functionRange(ctx, obj, v, vp) {
+       currSelection.selectAllChildren(obj);
+       currSelection.collapseToEnd();
+     } else {
+-      setCaretPosition(ctx, obj.querySelectorAll("span")[fri[0]], 0, fri[1]);
++      var spans = obj.querySelectorAll("span");
++      if (fri[0] >= 0 && fri[0] < spans.length) {
++        setCaretPosition(ctx, spans[fri[0]], 0, fri[1]);
++      } else {
++        currSelection.selectAllChildren(obj);
++        currSelection.collapseToEnd();
++      }
+     }
+   } else if (document.selection) {
+     ctx.formulaCache.functionRangeIndex.moveToElementText(obj);
