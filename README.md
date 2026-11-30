@@ -1,55 +1,64 @@
 # Excel BI Akademiya
 
-**Muallif:** [Abdikulova Rayxona](https://github.com/rayxonaabdikulova) (`@rayxonaabdikulova`)
+Microsoft Excel va Google Sheets bo‘yicha interaktiv o‘quv platformasi (o‘zbek tili).  
+Nazariya va amaliy spreadsheet bir ekranda — brauzerda ishlaydi.
 
-Microsoft Excel va Google Sheets asosida **interaktiv o‘quv platformasi** (o‘zbek tilida).  
-Nazariya va amaliy spreadsheet bir ekranda — formula yozasiz, checkpoint tekshiradi, progress saqlanadi.
+**Muallif:** [Abdikulova Rayxona](https://github.com/rayxonaabdikulova) (`@rayxonaabdikulova`)
 
 ## Jonli sayt
 
-> Deploy tugagach bu yerga Vercel URL qo‘yiladi.  
-> Hozircha loyiha: [github.com/rayxonaabdikulova/Exel-learning](https://github.com/rayxonaabdikulova/Exel-learning)
+🌐 **[https://excel-bi-akademiya.vercel.app](https://excel-bi-akademiya.vercel.app)**
 
-| Sahifa | Havola (deploydan keyin) |
-|--------|---------------------------|
-| Bosh sahifa | `/` |
-| Kirish | `/sign-in` |
-| Ro‘yxatdan o‘tish | `/sign-up` |
-| Darslar | `/learn` |
+| Sahifa | URL |
+|--------|-----|
+| Bosh sahifa | [/](https://excel-bi-akademiya.vercel.app/) |
+| Ro‘yxatdan o‘tish | [/sign-up](https://excel-bi-akademiya.vercel.app/sign-up) |
+| Kirish | [/sign-in](https://excel-bi-akademiya.vercel.app/sign-in) |
+| Darslar | [/learn](https://excel-bi-akademiya.vercel.app/learn) |
 
-## Nima bor?
+Repozitoriya: [github.com/rayxonaabdikulova/Exel-learning](https://github.com/rayxonaabdikulova/Exel-learning)
 
-- Zamonaviy **landing** sahifa
-- **Sign in / Sign up** + mehmon sifatida o‘rganish
-- **19 ta dars** — formula, jadval, BI asoslari
-- Interaktiv spreadsheet (Fortune Sheet)
-- Checkpoint va foydalanuvchi bo‘yicha **progress**
+## Loyiha haqida
+
+Excel BI Akademiya — Excel / Sheets asoslarini amaliy mashqlar bilan o‘rgatadigan web-ilova.
+
+- Landing sahifa (brend, CTA, imkoniyatlar)
+- **Sign up / Sign in** + mehmon rejimi
+- 19 ta interaktiv dars (`/learn`) — checkpoint va formula tekshiruvi
+- Progress foydalanuvchi bo‘yicha saqlanadi (brauzer `localStorage`)
 - Light / Dark rejim
+- Fortune Sheet asosidagi spreadsheet muhiti
+
+> Auth hozircha portfolio/demo uchun lokal (qurilmada). Keyin Clerk yoki Supabase ulash mumkin.
 
 ## Texnologiyalar
 
 - Next.js 16 (App Router)
 - TypeScript, Tailwind CSS
-- Zustand (auth + progress)
-- Vercel (hosting)
+- Zustand (state + persist)
+- Fortune Sheet
+- Deploy: **Vercel**
 
-## Lokal ishga tushirish (ixtiyoriy)
+## Lokal ishga tushirish
 
 ```powershell
-cd excel-bi-akademiya
+cd "d:\exel learning\excel-bi-akademiya"
 npm install
 npm run dev
 ```
 
 Brauzer: [http://localhost:3000](http://localhost:3000)
 
+## Build
+
+```powershell
+npm run lint
+npm run build
+npm start
+```
+
 ## Deploy
 
-Batafsil qadamlar: [DEPLOY.md](./DEPLOY.md)
+Batafsil: [DEPLOY.md](./DEPLOY.md)
 
-Qisqa: shu GitHub repo → Vercel → **Deploy** → `*.vercel.app` URL.
-
-## Repo
-
-- **GitHub:** https://github.com/rayxonaabdikulova/Exel-learning
-- **Branch:** `main`
+Production: [excel-bi-akademiya.vercel.app](https://excel-bi-akademiya.vercel.app)
