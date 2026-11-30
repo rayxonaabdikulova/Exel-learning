@@ -50,7 +50,7 @@ export function LandingPage() {
   };
 
   return (
-    <div className="relative min-h-screen overflow-hidden bg-[radial-gradient(circle_at_top_left,#d1fae5_0%,transparent_42%),radial-gradient(circle_at_bottom_right,#ecfdf5_0%,transparent_40%),linear-gradient(180deg,#f8faf9_0%,#eef7f2_100%)] text-foreground">
+    <div className="relative min-h-screen overflow-x-hidden bg-[radial-gradient(circle_at_top_left,#d1fae5_0%,transparent_42%),radial-gradient(circle_at_bottom_right,#ecfdf5_0%,transparent_40%),linear-gradient(180deg,#f8faf9_0%,#eef7f2_100%)] text-foreground">
       <div
         aria-hidden
         className="pointer-events-none absolute inset-0 opacity-[0.35]"

@@ -3,7 +3,7 @@ import { Sparkles } from "lucide-react";
 
 export function AuthShell({ children }: { children: React.ReactNode }) {
   return (
-    <div className="relative min-h-screen overflow-hidden bg-[radial-gradient(circle_at_top,#d1fae5_0%,transparent_45%),linear-gradient(180deg,#f7faf8_0%,#e8f5ee_100%)]">
+    <div className="relative min-h-screen overflow-x-hidden bg-[radial-gradient(circle_at_top,#d1fae5_0%,transparent_45%),linear-gradient(180deg,#f7faf8_0%,#e8f5ee_100%)]">
       <div
         aria-hidden
         className="pointer-events-none absolute inset-0 opacity-30"
